@@ -1,0 +1,28 @@
+{
+  // Lets an editor check this file against the installed Wrangler's own schema.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must equal the Worker's name in the Cloudflare dashboard, or the build fails. It appears
+  // in the public workers.dev hostname, so treat it as permanent.
+  "name": "progenitor",
+  "compatibility_date": "2026-11-25",
+  // No "main": an assets-only Worker has no code. Its absence keeps the site static.
+  "assets": {
+    "directory": "./dist",
+    // The default, stated because the URLs depend on it: about.html would be served at /about,
+    // and a folder's index.html at /folder/.
+    "html_handling": "auto-trailing-slash",
+    // There is no 404.html yet, so an unknown path gets an empty 404. Adding
+    // src/pages/404.astro is all it takes to serve one.
+    "not_found_handling": "404-page"
+  },
+  // The production domain. Cloudflare manages its DNS record and certificate.
+  "routes": [{ "pattern": "progenitor.pixelday.com", "custom_domain": true }],
+  // The platform hostname, <name>.<subdomain>.workers.dev. Off: the site is served on its
+  // own domain only. Set it here, because a dashboard switch is undone by the next deploy.
+  "workers_dev": false,
+  // Preview hostnames, <branch>-<name>.<subdomain>.workers.dev. On, so a
+  // branch can be looked at before merging. Every uploaded version gets a public address too.
+  "preview_urls": true,
+  // Branch previews are built with `wrangler preview`, which reads this block.
+  "previews": {}
+}
