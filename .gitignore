@@ -1,0 +1,20 @@
+# build output
+dist/
+
+# generated types and caches
+.astro/
+.wrangler/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment files (this project has no secrets; keep it that way)
+.env
+.env.*
+.dev.vars*
+
+# OS / editor
+**/.DS_Store
